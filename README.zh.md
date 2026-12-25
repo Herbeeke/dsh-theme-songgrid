@@ -8,7 +8,7 @@
 [![npm](https://img.shields.io/npm/v/dsh-theme-songgrid?style=flat-square&color=3A7284)](https://www.npmjs.com/package/dsh-theme-songgrid)
 [![license](https://img.shields.io/badge/license-MIT-26221C?style=flat-square)](#license)
 [![dsh-plugin](https://img.shields.io/badge/dsh--plugin-community%20topic-9A6B50?style=flat-square)](https://github.com/topics/dsh-plugin)
-[![DSH](https://img.shields.io/badge/DSH-0.2.0--rc.2-7FB4C4?style=flat-square)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.5-7FB4C4?style=flat-square)](#兼容性)
 
 ---
 
@@ -124,7 +124,7 @@ dsh plugin --profile web add dsh-theme-songgrid
 
 ## 兼容性
 
-- 需要 **DSH ≥ 0.2.0-rc.2**（`@deepseek-ai/dsh`）。已验证：**0.2.1-rc.3（macOS 桌面版，页面在 `dsh-app://app`）** 与 **0.2.2-rc.1（web）** —— 还在 0.1.5-rc.2 请装 `dsh-theme-songgrid@0.1.0`
+- 需要 **DSH ≥ 0.3.0-rc.1 < 0.4.0**（`@deepseek-ai/dsh`）。已验证：**0.3.0-rc.5（macOS 桌面版）**；旧版 0.2.x 请用 `0.1.9`
 - 通过宿主 design token 覆盖实现，**不改宿主源码**、不写裸值
 - 与 DeepSeek 官方无隶属关系（Not affiliated with DeepSeek）
 

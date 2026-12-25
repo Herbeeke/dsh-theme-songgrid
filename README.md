@@ -8,7 +8,7 @@
 [![npm](https://img.shields.io/npm/v/dsh-theme-songgrid?style=flat-square&color=3A7284)](https://www.npmjs.com/package/dsh-theme-songgrid)
 [![license](https://img.shields.io/badge/license-MIT-26221C?style=flat-square)](#license)
 [![dsh-plugin](https://img.shields.io/badge/dsh--plugin-community%20topic-9A6B50?style=flat-square)](https://github.com/topics/dsh-plugin)
-[![DSH](https://img.shields.io/badge/DSH-0.2.0--rc.2-7FB4C4?style=flat-square)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.5-7FB4C4?style=flat-square)](#compatibility)
 
 ---
 
@@ -124,7 +124,7 @@ Two more lessons about visibility:
 
 ## Compatibility
 
-- Requires **DSH ≥ 0.2.0-rc.2** (`@deepseek-ai/dsh`). Verified on **0.2.1-rc.3 (macOS desktop app, page served at `dsh-app://app`)** and **0.2.2-rc.1 (web)** — on 0.1.5-rc.2 install `dsh-theme-songgrid@0.1.0`
+- Requires **DSH ≥ 0.3.0-rc.1 < 0.4.0** (`@deepseek-ai/dsh`). Verified on **0.3.0-rc.5 (macOS desktop app)** — for older 0.2.x use `0.1.9`
 - Implemented purely by overriding host design tokens — **no host source is patched**, no raw values
 - Not affiliated with DeepSeek
 
