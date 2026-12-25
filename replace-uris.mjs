@@ -1,20 +1,62 @@
-// 把新生成的山水 data URI 同步进 lib/client.js 的两条背景规则。
+// 把新生成的 8 套宋画山水 data URI 同步进 lib/client.js 对应的背景规则。
 //
-// 两条规则各管一个变体，**按选择器定位，不按出现顺序**：
-//   · 夜墨 → html[data-songgrid-theme="on"] body::before
-//   · 宣纸 → html[data-songgrid-theme="on"] body:not([data-ds-dark-theme])::before
-//
-// 历史：上一版按「先浅后深」的顺序替换，且正则写的是 `background-image: url(...)`。
-// 伪元素那一版把背景改成「scrim 渐变 + url」两层之后，两处都对不上了 ——
-// 正则命中 0 处、顺序也反了（文件里夜墨在前），脚本会直接抛错或换错图。
-// 所以现在：选择器锚点 + 每块必须恰好命中 1 个 url + 数量不符立刻报错。
+// 所有规则均按选择器锚点定位，且校验 scrim 颜色前缀，防止写错槽位。
 
 import { readFileSync, writeFileSync } from "node:fs";
 
 const base = new URL("./", import.meta.url);
 const clientPath = new URL("./lib/client.js", base);
-const celadon = readFileSync(new URL("./assets/celadon.uri.txt", base), "utf8").trim();
-const inkNight = readFileSync(new URL("./assets/ink-night.uri.txt", base), "utf8").trim();
+
+const SLOTS = [
+	{
+		label: "夜墨",
+		asset: "assets/ink-night.uri.txt",
+		selector: 'html[data-songgrid-theme="on"] body::before {',
+		scrim: "rgba(10, 14, 19",
+	},
+	{
+		label: "宣纸",
+		asset: "assets/celadon.uri.txt",
+		selector: 'html[data-songgrid-theme="on"] body:not([data-ds-dark-theme])::before {',
+		scrim: "rgba(250, 248, 242",
+	},
+	{
+		label: "竹素",
+		asset: "assets/bamboo-mist.uri.txt",
+		selector: 'html[data-songgrid-theme="on"][data-songgrid-light="song-grid-zhusu"] body:not([data-ds-dark-theme])::before {',
+		scrim: "rgba(243, 246, 242",
+	},
+	{
+		label: "藕荷",
+		asset: "assets/lotus-mist.uri.txt",
+		selector: 'html[data-songgrid-theme="on"][data-songgrid-light="song-grid-ouhe"] body:not([data-ds-dark-theme])::before {',
+		scrim: "rgba(247, 243, 245",
+	},
+	{
+		label: "绢帛",
+		asset: "assets/silk-scroll.uri.txt",
+		selector: 'html[data-songgrid-theme="on"][data-songgrid-light="song-grid-juanbo"] body:not([data-ds-dark-theme])::before {',
+		scrim: "rgba(246, 240, 228",
+	},
+	{
+		label: "松烟",
+		asset: "assets/pine-soot.uri.txt",
+		selector: 'html[data-songgrid-theme="on"][data-songgrid-dark="song-grid-songyan"] body[data-ds-dark-theme]::before {',
+		scrim: "rgba(18, 15, 12",
+	},
+	{
+		label: "幽篁",
+		asset: "assets/dark-bamboo.uri.txt",
+		selector: 'html[data-songgrid-theme="on"][data-songgrid-dark="song-grid-youhuang"] body[data-ds-dark-theme]::before {',
+		scrim: "rgba(11, 18, 15",
+	},
+	{
+		label: "紫宸",
+		asset: "assets/indigo-night.uri.txt",
+		selector: 'html[data-songgrid-theme="on"][data-songgrid-dark="song-grid-zichen"] body[data-ds-dark-theme]::before {',
+		scrim: "rgba(15, 13, 21",
+	},
+];
 
 /** 取出以 selector 开头的那条规则块（到最近的 `\n}` 为止）。 */
 function ruleBlock(src, selector) {
@@ -35,24 +77,22 @@ function swapUrl(block, next, label) {
 }
 
 let src = readFileSync(clientPath, "utf8");
+const edits = [];
+const summary = [];
 
-// 锚点自检：两条规则各自的 scrim 色不同，写错顺序会立刻暴露
-const night = ruleBlock(src, 'html[data-songgrid-theme="on"] body::before {');
-const paper = ruleBlock(src, 'html[data-songgrid-theme="on"] body:not([data-ds-dark-theme])::before {');
-if (!night.text.includes("rgba(10, 14, 19")) throw new Error("夜墨规则里没找到墨色 scrim，结构可能变了");
-if (!paper.text.includes("rgba(250, 248, 242")) throw new Error("宣纸规则里没找到宣纸 scrim，结构可能变了");
+for (const slot of SLOTS) {
+	const uri = readFileSync(new URL(`./${slot.asset}`, base), "utf8").trim();
+	const block = ruleBlock(src, slot.selector);
+	if (!block.text.includes(slot.scrim)) {
+		throw new Error(`${slot.label} 规则里没找到预期 scrim (${slot.scrim})，结构可能变了`);
+	}
+	edits.push({ ...block, text: swapUrl(block.text, uri, slot.label) });
+	summary.push(`${slot.label} ${Buffer.byteLength(uri)}B`);
+}
 
-const nightText = swapUrl(night.text, inkNight, "夜墨");
-const paperText = swapUrl(paper.text, celadon, "宣纸");
-
-// 先替换靠后的那块，避免前面的长度变化影响后面的下标
-const edits = [
-	{ ...night, text: nightText },
-	{ ...paper, text: paperText },
-].sort((a, b) => b.start - a.start);
+// 先替换靠后的块，避免前面的长度变化影响后面的下标
+edits.sort((a, b) => b.start - a.start);
 for (const e of edits) src = src.slice(0, e.start) + e.text + src.slice(e.end);
 
 writeFileSync(clientPath, src);
-console.log(
-	`ok  replace-uris: 夜墨 ${Buffer.byteLength(inkNight)}B · 宣纸 ${Buffer.byteLength(celadon)}B`,
-);
+console.log(`ok  replace-uris: ${summary.join(" · ")}`);

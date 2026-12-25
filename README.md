@@ -36,13 +36,41 @@ The one decision in this theme that looks like a duplicate but must not be colla
 > Celadon passes WCAG AA, so it can carry "can I click this / is this selected". Kiln copper does not pass AA for body text, so it only carries "is this worth a second look".
 > Their hues sit **174°** apart — they were never two candidates for one role.
 
-## Two variants
+## Eight Variants (4 Light + 4 Dark)
 
-| Variant | id | Character |
-| --- | --- | --- |
-| **Xuanzhi** (rice paper) | `song-grid-xuanzhi` | warm paper white × Ru celadon × cinnabar |
-| **Yemo** (night ink) | `song-grid-yemo` | cool blue-black × brightened celadon |
-| **Follow system** | `system` | switches with the host |
+| Scheme | Variant | id | Character | Functional | Editorial | Backdrop |
+| --- | --- | --- | --- | --- | --- | --- |
+| Light | **Xuanzhi** | `song-grid-xuanzhi` | warm rice paper × Ru celadon × cinnabar | `#3A7284` | `#9A6B50` | celadon mountains |
+| Light | **Zhusu** | `song-grid-zhusu` | cool bamboo white × malachite green | `#2D6F5A` | `#8E6843` | misty ridges & bamboo |
+| Light | **Ouhe** | `song-grid-ouhe` | Jun-ware lotus blush × dusk violet | `#6B4C7A` | `#A06055` | mauve peaks & lotus |
+| Light | **Juanbo** | `song-grid-juanbo` | aged silk apricot × ochre | `#8A4E2F` | `#3D6A78` | shallow-ochre scroll & geese |
+| Dark | **Yemo** | `song-grid-yemo` | cool blue-black × brightened celadon | `#7FB4C4` | `#C9956E` | moonlit river & lone boat |
+| Dark | **Songyan** | `song-grid-songyan` | warm pine-soot ink × amber lantern | `#D4A359` | `#7EAAB5` | autumn pavilion & pine |
+| Dark | **Youhuang** | `song-grid-youhuang` | deep bamboo forest × jade | `#74BE9A` | `#C9A46E` | misty moon, bamboo & fireflies |
+| Dark | **Zichen** | `song-grid-zichen` | deep indigo night × pale lavender | `#B393D6` | `#D69B78` | crescent moon & distant lantern |
+| System | **Follow system** | `system` | follows host appearance | — | — | — |
+
+> Light and dark variant selections are remembered independently (`dsh-theme-songgrid.pair`). Switching back to a built-in appearance fully unloads the Songgrid layer.
+
+## Core Palettes
+
+### Light Variants
+
+| Variant | `bg-base` | `layer-1` | `primary` | `brand` | Editorial | `sidebar-fill` |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Xuanzhi** | `#F7F5EF` | `#FBFAF6` | `#26221C` | `#3A7284` | `#9A6B50` | `rgba(242,239,231,0.66)` |
+| **Zhusu** | `#F3F6F2` | `#F8FAF7` | `#1F2922` | `#2D6F5A` | `#8E6843` | `rgba(233,239,231,0.66)` |
+| **Ouhe** | `#F7F3F5` | `#FBF9FA` | `#2B2128` | `#6B4C7A` | `#A06055` | `rgba(239,232,236,0.66)` |
+| **Juanbo** | `#F6F0E4` | `#FAF6EE` | `#2A2218` | `#8A4E2F` | `#3D6A78` | `rgba(236,227,210,0.66)` |
+
+### Dark Variants
+
+| Variant | `bg-base` | `layer-1` | `primary` | `brand` | Editorial | `sidebar-fill` |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Yemo** | `#10151A` | `#191F26` | `#E8E3D6` | `#7FB4C4` | `#C9956E` | `rgba(20,25,31,0.42)` |
+| **Songyan** | `#161411` | `#1F1C18` | `#ECE4D5` | `#D4A359` | `#7EAAB5` | `rgba(26,23,19,0.46)` |
+| **Youhuang** | `#0F1714` | `#16201C` | `#E4EAE2` | `#74BE9A` | `#C9A46E` | `rgba(17,26,22,0.44)` |
+| **Zichen** | `#13111A` | `#1C1925` | `#EAE5EE` | `#B393D6` | `#D69B78` | `rgba(21,18,29,0.44)` |
 
 ## Palette
 
@@ -101,7 +129,7 @@ Three layers; two of them are **orthogonal to colour** — future palette work n
 dsh plugin --profile web add dsh-theme-songgrid
 ```
 
-Then **refresh the page** and pick 「宋律 · 宣纸」/「宋律 · 夜墨」/ follow-system under **Settings → General → Theme**. The choice persists in the `song-grid-theme` settings namespace (the host plugin **entry id**).
+Then **refresh the page** and pick among the four light variants (宣纸 Xuanzhi / 竹素 Zhusu / 藕荷 Ouhe / 绢帛 Juanbo), four dark variants (夜墨 Yemo / 松烟 Songyan / 幽篁 Youhuang / 紫宸 Zichen), or follow-system under **Settings → General → Theme**. The choice persists in the `song-grid-theme` settings namespace (the host plugin **entry id**).
 
 > **The entry URL decides whether the choice survives across browsers.** The DSH client only writes settings back to the host when the page hostname is `localhost` / `::1` / `127.x` (`isLoopbackHostname` in `dsh-client-connection`). Opened through `dsh.localhost`, a LAN name or a reverse-proxy domain, the whole settings surface degrades to in-page `memory` — which looks like "I picked the theme, refreshed, and it was gone", and it affects the official theme preference, locale and notification settings just the same. To have the choice remembered across browsers/machines, open `http://localhost:8080/` (or `http://127.0.0.1:3080/?token=…`). Per-browser remembering works on any entry (the plugin keeps its own localStorage mirror).
 

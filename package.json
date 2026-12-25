@@ -1,9 +1,9 @@
 {
   "name": "dsh-theme-songgrid",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": false,
   "type": "module",
-  "description": "宋律 Songgrid —— 宋代美学 × 瑞士国际主义设计语言的 DeepSeek Harness Web 主题：宣纸/夜墨双变体、汝窑天青功能色、青绿山水背景。Not affiliated with DeepSeek.",
+  "description": "宋律 Songgrid —— 宋代美学 × 瑞士国际主义设计语言的 DeepSeek Harness Web 主题：宣纸/竹素/藕荷/绢帛四浅与夜墨/松烟/幽篁/紫宸四深，配专属宋画意境背景。Not affiliated with DeepSeek.",
   "license": "MIT",
   "main": "lib/index.js",
   "exports": {
@@ -64,7 +64,7 @@
     "dsh": ">=0.3.0-rc.1 <0.4.0-0"
   },
   "scripts": {
-    "build:assets": "node generate-landscapes.mjs && node generate-moonlit-night.mjs && node replace-uris.mjs",
+    "build:assets": "node generate-landscapes.mjs && node generate-moonlit-night.mjs && node generate-variants.mjs && node replace-uris.mjs",
     "test": "node tests/contract.mjs",
     "prepublishOnly": "npm run build:assets && npm test",
     "test:ui": "node tests/ui-smoke.mjs"
