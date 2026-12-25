@@ -27,13 +27,13 @@
     "song-grid",
     "chinese-typography"
   ],
-  "homepage": "https://github.com/yefengliu1/dsh-theme-songgrid#readme",
+  "homepage": "https://github.com/Herbeeke/dsh-theme-songgrid#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yefengliu1/dsh-theme-songgrid.git"
+    "url": "git+https://github.com/Herbeeke/dsh-theme-songgrid.git"
   },
   "bugs": {
-    "url": "https://github.com/yefengliu1/dsh-theme-songgrid/issues"
+    "url": "https://github.com/Herbeeke/dsh-theme-songgrid/issues"
   },
   "dsh": {
     "client": {

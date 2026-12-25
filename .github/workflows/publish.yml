@@ -9,7 +9,7 @@
 # 一次性配置（npm 网页，仓库 owner 操作）：
 #   npmjs.com → dsh-theme-songgrid → Settings → Trusted publishing
 #   → Add trusted publisher → GitHub Actions
-#     Organization or user : yefengliu1
+#     Organization or user : Herbeeke
 #     Repository           : dsh-theme-songgrid
 #     Workflow filename    : publish.yml
 #     Environment          : 留空
